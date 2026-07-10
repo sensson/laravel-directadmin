@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Traits\Macroable;
 use Illuminate\Support\Traits\Tappable;
 use JsonException;
+use SensitiveParameter;
 use Sensson\DirectAdmin\Data\Connection;
 use Sensson\DirectAdmin\Enums\Method;
 use Sensson\DirectAdmin\Exceptions\AuthenticationFailed;
@@ -35,6 +36,7 @@ class DirectAdmin
     public function __construct(
         ?string $server = null,
         ?string $username = null,
+        #[SensitiveParameter]
         ?string $password = null,
     ) {
         $this->server = $server ?? config('directadmin.server');
