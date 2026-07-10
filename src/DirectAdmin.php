@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Traits\Macroable;
 use Illuminate\Support\Traits\Tappable;
 use JsonException;
+use SensitiveParameter;
+use Sensson\DirectAdmin\Data\Connection;
 use Sensson\DirectAdmin\Enums\Method;
 use Sensson\DirectAdmin\Exceptions\AuthenticationFailed;
 use Sensson\DirectAdmin\Exceptions\CommandNotFound;
@@ -31,11 +33,24 @@ class DirectAdmin
 
     private string $password;
 
-    public function __construct()
+    public function __construct(
+        ?string $server = null,
+        ?string $username = null,
+        #[SensitiveParameter]
+        ?string $password = null,
+    ) {
+        $this->server = $server ?? config('directadmin.server');
+        $this->username = $username ?? config('directadmin.username');
+        $this->password = $password ?? config('directadmin.password');
+    }
+
+    public static function build(Connection $connection): self
     {
-        $this->server = config('directadmin.server');
-        $this->username = config('directadmin.username');
-        $this->password = config('directadmin.password');
+        return new self(
+            server: $connection->server,
+            username: $connection->username,
+            password: $connection->password,
+        );
     }
 
     public function post(string $command, array $params = []): Collection
