@@ -2,6 +2,15 @@
 
 All notable changes to `laravel-directadmin` will be documented in this file.
 
+## v0.1.1 - 2026-07-10
+
+### What's Changed
+
+* chore(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot[bot] in https://github.com/sensson/laravel-directadmin/pull/16
+* feat: support per-connection credentials by @ju5t in https://github.com/sensson/laravel-directadmin/pull/17
+
+**Full Changelog**: https://github.com/sensson/laravel-directadmin/compare/v0.1.0...v0.1.1
+
 ## v0.1.0 - 2026-03-30
 
 ### What's Changed
